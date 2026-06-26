@@ -1,0 +1,61 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Riad {
+  id         Int      @id @default(autoincrement())
+  slug       String   @unique
+  name       String
+  logo       String
+  commission Float    // e.g. 0.20 for 20%
+  username   String   @default("")
+  password   String   @default("")
+  orders     Order[]
+  createdAt  DateTime @default(now())
+}
+
+model Product {
+  id            Int      @id @default(autoincrement())
+  name          String
+  description   String
+  price         Float    // Retail price in DH
+  wholesaleCost Float    // Wholesale cost in DH
+  artisanName   String
+  artisanPhone  String
+  image         String
+  orders        Order[]
+  createdAt     DateTime @default(now())
+}
+
+model Order {
+  id         Int      @id @default(autoincrement())
+  guestToken String
+  guestName  String
+  roomNumber String
+  guestPhone String
+  status     String   // PENDING, CONFIRMED, DELIVERED, CANCELLED
+  createdAt  DateTime @default(now())
+
+  product    Product  @relation(fields: [productId], references: [id])
+  productId  Int
+
+  riad       Riad     @relation(fields: [riadId], references: [id])
+  riadId     Int
+}
+
+model BannedToken {
+  id        Int      @id @default(autoincrement())
+  token     String   @unique
+  createdAt DateTime @default(now())
+}
+
+model AdminUser {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique
+  passwordHash String
+}

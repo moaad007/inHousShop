@@ -1,0 +1,6 @@
+{
+  "name": "Riadsoq",
+  "description": "Premium e-commerce marketplace for authentic Moroccan products, connecting Riad guests directly with verified local artisans.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
